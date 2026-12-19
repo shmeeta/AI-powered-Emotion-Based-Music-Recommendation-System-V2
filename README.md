@@ -124,3 +124,5 @@ Place your fine-tuned DistilBERT weights, fitted encoder/scaler artifacts, and d
 python manage.py runserver
 ```
 
+## Emotion Classification and Recommendation Example 
+![Recommendation page displaying the classified emotion and matched tracks](https://github.com/shmeeta/AI-powered-Emotion-Based-Music-Recommendation-System-V2/blob/5c64f372e6336cf3661f5ff83705ecd95c2ba4ea/example_classification.PNG) *Example output: classified emotion state and tailored track recommendations.*
