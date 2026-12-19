@@ -52,32 +52,49 @@ The initial release (V1) served as a functional prototype to validate core machi
 
 ---
 
+## Local Setup and Running Instructions
 
-## Local Setup and Running Instructions 
 ### Prerequisites
+
 - **Python 3.12.6** (verify with `python --version` or `python3 --version`)
 - **PostgreSQL 15.4** running locally (optional pgAdmin 7.5 / pgAdmin 4 for database management)
 - **Spotify Developer credentials** (`SPOTIFY_CLIENT_ID` and `SPOTIFY_CLIENT_SECRET`) if fetching album artwork
 
 ### 1. Clone and enter the repository
+
+```bash
 git clone <your-repo-url>
 cd <your-project-directory>
+```
 
 ### 2. Create and activate a virtual environment
-Windows (PowerShell):
+
+**Windows (PowerShell):**
+
+```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
+```
 
-macOS / Linux:
+**macOS / Linux:**
+
+```bash
 python3 -m venv .venv
 source .venv/bin/activate
+```
 
 ### 3. Install dependencies
+
+```bash
 pip install --upgrade pip
 pip install -r requirements.txt
+```
 
 ### 4. Configure environment variables
+
 Create a `.env` file in the project root (or export in your shell):
+
+```env
 SECRET_KEY=your-django-secret-key
 DEBUG=True
 DB_NAME=emotion_music_rec
@@ -87,15 +104,23 @@ DB_HOST=localhost
 DB_PORT=5432
 SPOTIFY_CLIENT_ID=your-spotify-client-id
 SPOTIFY_CLIENT_SECRET=your-spotify-client-secret
+```
 
 ### 5. Create database and run migrations
+
+```bash
 python manage.py makemigrations
 python manage.py migrate
 python manage.py createsuperuser
+```
 
 ### 6. Verify model artifacts and dataset paths
+
 Place your fine-tuned DistilBERT weights, fitted encoder/scaler artifacts, and dataset files in the paths expected by your Django modules.
 
 ### 7. Run the development server
+
+```bash
 python manage.py runserver
+```
 
